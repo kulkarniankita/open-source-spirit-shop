@@ -14,7 +14,7 @@ const POTION_EFFECTS = [
 const transformRepoToPotion = (repo: GithubRepo, index: number) => {
   return {
     ...repo,
-    topics: repo.topics.slice(0, 3),
+    topics: repo.topics?.slice(0, 3),
     potionEffect: POTION_EFFECTS[index % POTION_EFFECTS.length],
     magicalType: MAGICAL_TYPES[index % MAGICAL_TYPES.length].id as MagicalType,
   };
@@ -88,8 +88,8 @@ export async function fetchRandomTrendingPotion() {
 
     const data = await response.json();
     console.log({ data });
-    const randomIndex = Math.floor(Math.random() * data.items.length);
-    return transformRepoToPotion(data.items[randomIndex], randomIndex);
+    const randomIndex = Math.floor(Math.random() * data.items?.length);
+    return transformRepoToPotion(data.items?.[randomIndex], randomIndex);
   } catch (error) {
     if (
       error instanceof Error &&
